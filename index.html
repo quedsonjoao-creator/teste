@@ -1,661 +1,455 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Convite VIP - Acesso Exclusivo</title>
-    <!-- Tailwind CSS -->
+    <meta name="description" content="VisãoPremium - Óculos de grau e de sol das melhores marcas, com exame de vista profissional e atendimento dedicado.">
+    <title>VisãoPremium - Encontre o par perfeito para você</title>
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Canvas Confetti para efeitos visuais de celebração -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Lucide Icons -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPurple: '#8b78dc',
+                        brandPurpleDark: '#6f5ec4',
+                        brandPurpleLight: '#a394ec',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-
+    
     <style>
-        /* Estilos personalizados para efeitos 3D, brilho holográfico e animações */
-        :root {
-            --bg-deep: #09090b;
-            --neon-purple: #a855f7;
-            --neon-pink: #ec4899;
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Compensa a barra fixa no topo ao navegar pelas âncoras */
+        section[id], header[id] {
+            scroll-margin-top: 80px;
         }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-deep);
-            color: #f8fafc;
-            overflow-x: hidden;
-            min-height: 100vh;
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 45%);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
-
-        .font-display {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        /* Container com perspectiva para o efeito 3D do ingresso */
-        .ticket-perspective {
-            perspective: 1200px;
-        }
-
-        /* Cartão VIP com transição suave */
-        .vip-card {
-            transform-style: preserve-3d;
-            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
-            position: relative;
-            background: linear-gradient(145deg, rgba(24, 24, 27, 0.92), rgba(15, 15, 18, 0.98));
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(168, 85, 247, 0.15);
-        }
-
-        .vip-card:hover {
-            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.85), 0 0 45px rgba(168, 85, 247, 0.3);
-        }
-
-        /* Reflexo holográfico dinâmico */
-        .holo-glare {
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            background: radial-gradient(
-                circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-                rgba(255, 255, 255, 0.14) 0%,
-                rgba(168, 85, 247, 0.12) 30%,
-                transparent 70%
-            );
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            z-index: 20;
-        }
-
-        .vip-card:hover .holo-glare {
-            opacity: 1;
-        }
-
-        /* Recortes laterais estilo ingresso físico */
-        .ticket-notch-left, .ticket-notch-right {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background-color: var(--bg-deep);
-            border-radius: 9999px;
-            top: 66%;
-            transform: translateY(-50%);
-            z-index: 15;
-            border: 1px solid rgba(168, 85, 247, 0.3);
-        }
-
-        .ticket-notch-left {
-            left: -13px;
-            border-left-color: transparent;
-            border-top-color: transparent;
-        }
-
-        .ticket-notch-right {
-            right: -13px;
-            border-right-color: transparent;
-            border-bottom-color: transparent;
-        }
-
-        /* Animação das ondas sonoras (Equalizador) */
-        @keyframes soundWave {
-            0%, 100% { height: 6px; }
-            50% { height: 22px; }
-        }
-
-        .eq-bar {
-            width: 3px;
-            background: linear-gradient(to top, #a855f7, #ec4899);
-            border-radius: 9999px;
-            animation: soundWave 1s ease-in-out infinite;
-        }
-
-        .eq-bar:nth-child(1) { animation-delay: 0.1s; }
-        .eq-bar:nth-child(2) { animation-delay: 0.3s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.5s; }
-        .eq-bar:nth-child(4) { animation-delay: 0.2s; }
-        .eq-bar:nth-child(5) { animation-delay: 0.4s; }
-
-        /* Transição suave para o botão fujão */
-        #btn-no {
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
-        }
-
-        /* Pulso sutil no botão Sim */
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 18px rgba(168, 85, 247, 0.5); }
-            50% { box-shadow: 0 0 32px rgba(236, 72, 153, 0.75); }
-        }
-
-        .btn-yes-glow {
-            animation: pulseGlow 2.5s infinite;
+        .animate-modal {
+            animation: fadeIn 0.2s ease-out forwards;
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-purple-500 selection:text-white">
+<body class="bg-black text-white antialiased selection:bg-brandPurple selection:text-white">
 
-    <!-- Botão discreto no canto superior para personalizar os dados antes de enviar o link/print -->
-    <div class="w-full max-w-md flex justify-between items-center mb-4">
-        <div class="flex items-center gap-2 text-xs text-zinc-400 bg-zinc-900/80 border border-zinc-800 px-3 py-1.5 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>Convite Especial </span>
-        </div>
-        <button id="toggle-edit-btn" title="Personalizar detalhes do show" class="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-purple-400 bg-zinc-900/80 border border-zinc-800 hover:border-purple-500/40 px-3 py-1.5 rounded-full transition-colors">
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-            <span>Personalizar</span>
-        </button>
-    </div>
+    <!-- NAVBAR FIXA E ORGANIZADA -->
+    <nav class="sticky top-0 z-40 bg-black/85 backdrop-blur-md border-b border-gray-900">
+        <div class="max-w-7xl mx-auto w-full px-6 py-4 flex items-center justify-between">
+            <a href="#inicio" class="flex items-center space-x-2.5 group">
+                <span class="bg-brandPurple group-hover:bg-brandPurpleDark transition text-white p-1.5 rounded-lg flex items-center justify-center font-bold text-lg shadow-lg shadow-brandPurple/25">
+                    <i data-lucide="eye" class="w-5 h-5"></i>
+                </span>
+                <span class="text-xl font-bold tracking-tight">Visão<span class="text-brandPurple">Premium</span></span>
+            </a>
+            
+            <!-- Links Desktop -->
+            <div id="desktop-nav" class="hidden lg:flex items-center space-x-7 text-sm font-medium text-gray-400">
+                <a href="#inicio" class="nav-link text-brandPurpleLight transition">Início</a>
+                <a href="#colecoes" class="nav-link hover:text-brandPurpleLight transition">Coleções</a>
+                <a href="#produtos" class="nav-link hover:text-brandPurpleLight transition">Produtos</a>
+                <a href="#servicos" class="nav-link hover:text-brandPurpleLight transition">Serviços</a>
+                <a href="#sobre" class="nav-link hover:text-brandPurpleLight transition">Sobre</a>
+                <a href="#contato" class="nav-link hover:text-brandPurpleLight transition">Contato</a>
+            </div>
 
-    <!-- Painel de Personalização Rápida (Oculto por padrão) -->
-    <div id="edit-panel" class="hidden w-full max-w-md mb-6 bg-zinc-900/95 border border-purple-500/30 rounded-2xl p-4 shadow-2xl backdrop-blur-md transition-all">
-        <div class="flex justify-between items-center mb-3">
-            <h3 class="text-sm font-semibold text-purple-300 flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-4 h-4"></i> Editar Detalhes do Convite
-            </h3>
-            <button id="close-edit-btn" class="text-zinc-500 hover:text-zinc-300">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-        <div class="grid grid-cols-1 gap-3 text-xs">
-            <div>
-                <label class="block text-zinc-400 mb-1">Vitoria</label>
-                <input type="text" id="input-guest" value="Você ✨" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-100 focus:outline-none focus:border-purple-500">
-            </div>
-            <div>
-                <label class="block text-zinc-400 mb-1"> MORADA/ ValParaCristo </label>
-                <input type="text" id="input-artist" value="Banda Morada • Ao Vivo" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-100 focus:outline-none focus:border-purple-500">
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-                <div>
-                    <label class="block text-zinc-400 mb-1">28 de novembro ás 19 horas </label>
-                    <input type="text" id="input-date" value="Sábado • 21:00" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-100 focus:outline-none focus:border-purple-500">
-                </div>
-                <div>
-                    <label class="block text-zinc-400 mb-1">Valparaiso </label>
-                    <input type="text" id="input-location" value="Arena VIP / A combinar" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-100 focus:outline-none focus:border-purple-500">
-                </div>
-            </div>
-            <div>
-                <label class="block text-zinc-400 mb-1">61991181653</label>
-                <input type="text" id="input-whatsapp" placeholder="Ex: 5511999999999" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-100 focus:outline-none focus:border-purple-500">
-            </div>
-            <div>
-                <label class="block text-zinc-400 mb-1">Música de Fundo (Link do YouTube)</label>
-                <input type="text" id="input-music-url" value="https://www.youtube.com/watch?v=ePdRgBWhvog" placeholder="Cole o link do YouTube aqui" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-zinc-100 focus:outline-none focus:border-purple-500">
+            <!-- Botão CTA + Toggle Mobile -->
+            <div class="flex items-center space-x-3">
+                <button onclick="openExamModal()" class="flex items-center space-x-2 bg-gray-900 hover:bg-gray-800 border border-brandPurple/40 hover:border-brandPurple px-4 py-2 rounded-full text-sm font-medium text-brandPurpleLight transition cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4 text-brandPurple"></i>
+                    <span>Agendar Exame</span>
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg bg-gray-900 border border-gray-800 text-gray-300 hover:text-white cursor-pointer">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
             </div>
         </div>
-    </div>
 
-    <!-- Player Oculto do YouTube para tocar "É Tudo Sobre Você - Morada" -->
-    <div id="yt-player-container" class="fixed w-0 h-0 overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
-        <div id="yt-player"></div>
-    </div>
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-gray-950 border-t border-gray-900 px-6 py-4 space-y-2 text-sm font-medium text-gray-300">
+            <a href="#inicio" class="mobile-link block py-2 hover:text-brandPurpleLight">Início</a>
+            <a href="#colecoes" class="mobile-link block py-2 hover:text-brandPurpleLight">Coleções</a>
+            <a href="#produtos" class="mobile-link block py-2 hover:text-brandPurpleLight">Produtos</a>
+            <a href="#servicos" class="mobile-link block py-2 hover:text-brandPurpleLight">Serviços</a>
+            <a href="#sobre" class="mobile-link block py-2 hover:text-brandPurpleLight">Sobre</a>
+            <a href="#contato" class="mobile-link block py-2 hover:text-brandPurpleLight">Contato</a>
+        </div>
+    </nav>
 
-    <!-- Container Principal -->
-    <main class="w-full max-w-md flex flex-col items-center">
-        
-        <!-- Cabeçalho -->
-        <div class="text-center mb-5">
-            <span class="inline-block text-[11px] font-semibold tracking-[0.25em] uppercase text-purple-400 mb-1">
-                Passe Exclusivo • All Access
-            </span>
-            <h1 class="font-display text-2xl sm:text-3xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-300 bg-clip-text text-transparent">
-                Tenho um convite pra você
+    <!-- SEÇÃO 1: INÍCIO / HERO -->
+    <header id="inicio" class="relative bg-black text-white min-h-[85vh] flex flex-col justify-between overflow-hidden border-b border-gray-900">
+        <!-- Background Overlay Image -->
+        <div class="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-luminosity scale-105" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=1920');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 py-16 md:py-24 my-auto flex flex-col items-start">
+            <div class="inline-flex items-center space-x-2 bg-gray-900/90 backdrop-blur-sm border border-brandPurple/30 px-3.5 py-1.5 rounded-full text-xs md:text-sm text-brandPurpleLight mb-6">
+                <i data-lucide="sparkles" class="w-4 h-4 text-brandPurple"></i>
+                <span>Sua visão é nossa prioridade</span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight max-w-3xl leading-[1.1] mb-6 text-white">
+                Encontre o par <span class="text-brandPurple">perfeito</span> para você
             </h1>
+
+            <p class="text-gray-400 text-base md:text-lg max-w-xl font-light mb-10 leading-relaxed">
+                Óculos de grau e de sol das melhores marcas, com exame de vista profissional e atendimento dedicado. Estilo e saúde visual em um só lugar.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
+                <a href="#colecoes" class="inline-flex items-center justify-center space-x-2 bg-brandPurple hover:bg-brandPurpleDark text-white font-medium px-7 py-3.5 rounded-full transition shadow-lg shadow-brandPurple/25">
+                    <span>Ver coleção</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+                <button onclick="openExamModal()" class="inline-flex items-center justify-center space-x-2 bg-transparent hover:bg-gray-900/80 border border-brandPurple/50 hover:border-brandPurple text-brandPurpleLight font-medium px-7 py-3.5 rounded-full transition cursor-pointer">
+                    <span>Agendar exame</span>
+                </button>
+            </div>
         </div>
 
-        <!-- Cartão VIP Backstage Pass com Efeito 3D -->
-        <div class="ticket-perspective w-full mb-7">
-            <div id="vip-card" class="vip-card rounded-3xl p-6 overflow-hidden select-none cursor-pointer">
-                <!-- Brilho Holográfico -->
-                <div class="holo-glare"></div>
-
-                <!-- Recortes laterais de ingresso -->
-                <div class="ticket-notch-left"></div>
-                <div class="ticket-notch-right"></div>
-
-                <!-- Topo do Ingresso: Lanyard Hole + Badge VIP -->
-                <div class="flex justify-between items-start mb-5">
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg shadow-purple-500/30">
-                            VIP BACKSTAGE
-                        </span>
-                        <span class="text-xs font-mono text-zinc-400">#001</span>
-                    </div>
-
-                    <!-- Equalizador Musical Interativo -->
-                    <button id="vibe-btn" title="Tocar / Pausar: É Tudo Sobre Você - Morada" class="flex items-center gap-2 bg-zinc-950/80 border border-zinc-800 hover:border-purple-500/50 px-3 py-1.5 rounded-full transition-all">
-                        <div class="flex items-end gap-0.5 h-5" id="eq-container">
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                            <span class="eq-bar"></span>
-                        </div>
-                        <span id="vibe-text" class="text-[11px] font-medium text-purple-300">Tocar Música</span>
-                    </button>
+        <!-- Hero Footer Features -->
+        <div class="relative z-10 border-t border-gray-900 bg-black/80 backdrop-blur-sm py-4">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-400">
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="eye" class="w-5 h-5 text-brandPurple shrink-0"></i>
+                    <span>Exame de vista completo</span>
                 </div>
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-brandPurple shrink-0"></i>
+                    <span>Garantia de 1 ano</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-brandPurple shrink-0"></i>
+                    <span>Marcas premium</span>
+                </div>
+            </div>
+        </div>
+    </header>
 
-                <!-- Título do Show / Artista -->
-                <div class="mb-6">
-                    <p class="text-xs uppercase tracking-widest text-zinc-400 mb-1">Atração Principal</p>
-                    <h2 id="display-artist" class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
-                        Banda Morada • Ao Vivo
-                    </h2>
-                    <p class="text-sm text-purple-300/90 mt-1 flex items-center gap-1.5">
-                        <i data-lucide="ticket" class="w-4 h-4 text-pink-400"></i>
-                        <span>Convidada de Honra: <strong id="display-guest" class="text-white font-semibold">Você ✨</strong></span>
+    <!-- SEÇÃO 2: COLEÇÕES -->
+    <section id="colecoes" class="py-20 px-6 max-w-7xl mx-auto bg-black">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Nossas Coleções</span>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Tudo para sua visão</h2>
+            <p class="text-gray-400 text-sm md:text-base">Da correção visual ao estilo, oferecemos uma linha completa de produtos para cuidar dos seus olhos com qualidade e sofisticação.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <div onclick="filterAndScroll('grau')" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
+                    <i data-lucide="glasses" class="w-5 h-5"></i>
+                </div>
+                <div class="relative z-10 text-white">
+                    <h3 class="font-semibold text-lg mb-1">Óculos de Grau</h3>
+                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
+                        <span>Correção e conforto visual</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
                     </p>
                 </div>
+            </div>
 
-                <!-- Grid de Informações (Data, Local, Benefícios) -->
-                <div class="grid grid-cols-2 gap-3 mb-6 bg-zinc-950/60 border border-zinc-800/80 rounded-2xl p-3.5">
-                    <div>
-                        <span class="text-[11px] text-zinc-400 flex items-center gap-1 mb-0.5">
-                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-purple-400"></i> Quando
-                        </span>
-                        <p id="display-date" class="text-sm font-semibold text-zinc-100">Sábado • 18:00</p>
-                    </div>
-                    <div>
-                        <span class="text-[11px] text-zinc-400 flex items-center gap-1 mb-0.5">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-pink-400"></i> Onde
-                        </span>
-                        <p id="display-location" class="text-sm font-semibold text-zinc-100"> Valparaiso </p>
-                    </div>
+            <!-- Card 2 -->
+            <div onclick="filterAndScroll('sol')" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
+                    <i data-lucide="sun" class="w-5 h-5"></i>
                 </div>
-
-                <!-- Linha Pontilhada de Corte do Ingresso -->
-                <div class="border-t-2 border-dashed border-zinc-800 my-5 relative"></div>
-
-                <!-- Rodapé do Ingresso: Contagem Regressiva / Vantagens + Código de Barras -->
-                <div class="flex items-center justify-between gap-4">
-                    <div>
-                        <span class="text-[10px] uppercase tracking-widest text-zinc-400 block mb-1">Inclui no Pacote</span>
-                        <div class="flex flex-wrap gap-1.5">
-                            <span class="text-[11px] bg-purple-500/10 text-purple-300 border border-purple-500/20 px-2 py-0.5 rounded-md">Carona VIP</span>
-                            <span class="text-[11px] bg-pink-500/10 text-pink-300 border border-pink-500/20 px-2 py-0.5 rounded-md">Melhor Companhia</span>
-                        </div>
-                    </div>
-
-                    <!-- Código de Barras Estilizado -->
-                    <div class="flex flex-col items-end opacity-75">
-                        <div class="flex items-center gap-[2px] h-8">
-                            <div class="w-[2px] h-full bg-zinc-300"></div>
-                            <div class="w-[1px] h-full bg-zinc-400"></div>
-                            <div class="w-[3px] h-full bg-zinc-200"></div>
-                            <div class="w-[1px] h-full bg-zinc-500"></div>
-                            <div class="w-[2px] h-full bg-zinc-300"></div>
-                            <div class="w-[3px] h-full bg-zinc-100"></div>
-                            <div class="w-[1px] h-full bg-zinc-400"></div>
-                            <div class="w-[2px] h-full bg-zinc-300"></div>
-                            <div class="w-[1px] h-full bg-zinc-200"></div>
-                            <div class="w-[3px] h-full bg-zinc-400"></div>
-                        </div>
-                        <span class="text-[9px] font-mono tracking-widest text-zinc-400 mt-1">VIP-2026-PASS</span>
-                    </div>
+                <div class="relative z-10 text-white">
+                    <h3 class="font-semibold text-lg mb-1">Óculos de Sol</h3>
+                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
+                        <span>Proteção UV e estilo</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
+                    </p>
                 </div>
             </div>
+
+            <!-- Card 3 -->
+            <a href="#servicos" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
+                    <i data-lucide="eye" class="w-5 h-5"></i>
+                </div>
+                <div class="relative z-10 text-white">
+                    <h3 class="font-semibold text-lg mb-1">Exames Visuais</h3>
+                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
+                        <span>Tecnologia avançada</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
+                    </p>
+                </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="#servicos" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                </div>
+                <div class="relative z-10 text-white">
+                    <h3 class="font-semibold text-lg mb-1">Acessórios & Manutenção</h3>
+                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
+                        <span>Cuidados especializados</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
+                    </p>
+                </div>
+            </a>
         </div>
+    </section>
 
-        <!-- Pergunta e Área dos Botões de Resposta -->
-        <div id="action-area" class="w-full text-center relative">
-            <p class="text-base sm:text-lg font-medium text-zinc-200 mb-5">
-                E aí, bora ??
-            </p>
-
-            <!-- Feedback engraçado quando tenta clicar no "Não" -->
-            <p id="funny-feedback" class="h-6 text-xs sm:text-sm font-medium text-pink-400 mb-3 transition-opacity duration-200 opacity-0">
-                Ops! Esse botão está com defeito... 😉
-            </p>
-
-            <!-- Container dos Botões -->
-            <div class="flex flex-wrap items-center justify-center gap-4 min-h-[64px] relative">
-                <!-- Botão SIM -->
-                <button id="btn-yes" class="btn-yes-glow relative z-10 px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span>Sim, eu topo!</span>
-                </button>
-
-                <!-- Botão NÃO (Fujão) -->
-                <button id="btn-no" class="px-5 py-3.5 rounded-2xl font-medium text-sm text-zinc-400 bg-zinc-900 border border-zinc-800 hover:border-zinc-700 cursor-pointer select-none">
-                    Não
-                </button>
-            </div>
-        </div>
-
-        <!-- Tela de Confirmação (Aparece ao clicar em "Sim, eu topo!") -->
-        <div id="success-card" class="hidden w-full bg-zinc-900/90 border border-purple-500/40 rounded-3xl p-6 text-center shadow-2xl backdrop-blur-md animate-[fadeIn_0.5s_ease-out]">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-purple-500/30">
-                <i data-lucide="party-popper" class="w-7 h-7 text-white"></i>
-            </div>
+    <!-- SEÇÃO 3: PRODUTOS -->
+    <section id="produtos" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Nossos Produtos</span>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Destaques da loja</h2>
+            <p class="text-gray-400 text-sm md:text-base">Uma seleção dos modelos mais procurados, com qualidade garantida e atendimento especializado.</p>
             
-            <h3 class="font-display text-2xl font-bold text-white mb-2">
-                Ingresso Confirmado! 🎉
-            </h3>
-            <p class="text-sm text-zinc-300 leading-relaxed mb-6">
-                Sabia que você não ia recusar (ops, nao tem a opção do 'nao') 
+            <!-- Filtros Pill -->
+            <div id="filter-buttons" class="flex flex-wrap items-center justify-center gap-2 mt-8">
+                <button data-filter="todos" class="filter-btn px-5 py-2 rounded-full bg-brandPurple text-white text-sm font-medium shadow-sm transition cursor-pointer">Todos</button>
+                <button data-filter="grau" class="filter-btn px-5 py-2 rounded-full bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800 text-sm font-medium transition cursor-pointer">Óculos de Grau</button>
+                <button data-filter="sol" class="filter-btn px-5 py-2 rounded-full bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800 text-sm font-medium transition cursor-pointer">Óculos de Sol</button>
+            </div>
+        </div>
 
-            <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl font-semibold text-sm text-white bg-emerald-600 hover:bg-emerald-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
-                    <i data-lucide="message-circle" class="w-4 h-4"></i>
-                    <span>Confirmar no WhatsApp</span>
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Produto 1 -->
+            <div data-category="grau" onclick="openProductModal('Armação Clássica Red', 'R$ 499,00', 'Óculos de Grau', 'Acetato italiano leve e resistente com dobradiças flexíveis. Ideal para lentes multifocais ou visão simples.', 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
+                    <span>Destaque</span>
+                </div>
+                <div class="relative z-10 text-white flex items-end justify-between">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-1">Armação Clássica Red</h3>
+                        <p class="text-xs text-brandPurpleLight font-medium">R$ 499,00</p>
+                    </div>
+                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
+                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Produto 2 -->
+            <div data-category="grau" onclick="openProductModal('Armação Moderna Blue', 'R$ 549,00', 'Óculos de Grau', 'Design ergonômico em titânio ultra-leve com acabamento fosco. Acompanha tratamento antirreflexo básico.', 'https://images.unsplash.com/photo-1570222094114-d074f7e1e6e0?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1570222094114-d074f7e1e6e0?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
+                    <span>Destaque</span>
+                </div>
+                <div class="relative z-10 text-white flex items-end justify-between">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-1">Armação Moderna Blue</h3>
+                        <p class="text-xs text-brandPurpleLight font-medium">R$ 549,00</p>
+                    </div>
+                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
+                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Produto 3 -->
+            <div data-category="sol" onclick="openProductModal('Solar Vintage White', 'R$ 629,00', 'Óculos de Sol', 'Lentes polarizadas com proteção 100% UVA/UVB (UV400) e armação retrô de alta durabilidade.', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
+                    <span>Destaque</span>
+                </div>
+                <div class="relative z-10 text-white flex items-end justify-between">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-1">Solar Vintage White</h3>
+                        <p class="text-xs text-brandPurpleLight font-medium">R$ 629,00</p>
+                    </div>
+                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
+                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Produto 4 -->
+            <div data-category="sol" onclick="openProductModal('Solar Fashion Style', 'R$ 689,00', 'Óculos de Sol', 'Acabamento premium com lentes degradê antirrisco e proteção solar completa. Compatível com lentes de grau.', 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
+                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
+                    <span>Destaque</span>
+                </div>
+                <div class="relative z-10 text-white flex items-end justify-between">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-1">Solar Fashion Style</h3>
+                        <p class="text-xs text-brandPurpleLight font-medium">R$ 689,00</p>
+                    </div>
+                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
+                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: SERVIÇOS -->
+    <section id="servicos" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Nossos Serviços</span>
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Cuidado completo para seus olhos</h2>
+            <p class="text-gray-400 text-sm md:text-base">Equipamentos modernos e profissionais qualificados para garantir precisão na sua receita e conforto no dia a dia.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-950 border border-gray-800 hover:border-brandPurple/40 rounded-2xl p-7 transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-brandPurple/15 border border-brandPurple/30 text-brandPurple flex items-center justify-center mb-5">
+                        <i data-lucide="scan-eye" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Exame de Vista Completo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Avaliação computadorizada de acuidade visual com optometristas experientes para diagnóstico preciso.</p>
+                </div>
+                <button onclick="openExamModal('Exame de Vista')" class="inline-flex items-center space-x-1.5 text-sm font-medium text-brandPurpleLight hover:text-brandPurple transition cursor-pointer">
+                    <span>Agendar horário</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="bg-gray-950 border border-gray-800 hover:border-brandPurple/40 rounded-2xl p-7 transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-brandPurple/15 border border-brandPurple/30 text-brandPurple flex items-center justify-center mb-5">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Consultoria de Visagismo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Ajudamos você a escolher a armação ideal de acordo com o formato do seu rosto, grau e rotina.</p>
+                </div>
+                <button onclick="openExamModal('Consultoria de Armação')" class="inline-flex items-center space-x-1.5 text-sm font-medium text-brandPurpleLight hover:text-brandPurple transition cursor-pointer">
+                    <span>Solicitar consultoria</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="bg-gray-950 border border-gray-800 hover:border-brandPurple/40 rounded-2xl p-7 transition flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-brandPurple/15 border border-brandPurple/30 text-brandPurple flex items-center justify-center mb-5">
+                        <i data-lucide="settings-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Ajustes e Manutenção</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Limpeza ultrassônica, troca de plaquetas, alinhamento de hastes e pequenos reparos gratuitos para clientes.</p>
+                </div>
+                <button onclick="openExamModal('Manutenção / Ajuste')" class="inline-flex items-center space-x-1.5 text-sm font-medium text-brandPurpleLight hover:text-brandPurple transition cursor-pointer">
+                    <span>Agendar revisão</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: SOBRE -->
+    <section id="sobre" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="relative rounded-2xl overflow-hidden border border-gray-800 h-80 md:h-96">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=900" alt="Interior da ótica VisãoPremium" class="w-full h-full object-cover opacity-75">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 bg-black/80 backdrop-blur-md border border-brandPurple/30 px-4 py-2.5 rounded-xl">
+                    <p class="text-xs text-brandPurpleLight font-semibold">Excelência Óptica</p>
+                    <p class="text-sm text-white font-medium">Lentes digitais de alta definição</p>
+                </div>
+            </div>
+
+            <div>
+                <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Sobre a VisãoPremium</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-5">Tradição, tecnologia e estilo em cada detalhe</h2>
+                <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                    A <strong class="text-white">VisãoPremium</strong> nasceu com o propósito de unir saúde ocular de alta precisão e curadoria exclusiva de armações. Trabalhamos com laboratórios digitais de ponta para entregar lentes mais finas, leves e confortáveis.
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-900">
+                    <div>
+                        <p class="text-2xl md:text-3xl font-bold text-brandPurple">+5.000</p>
+                        <p class="text-xs text-gray-400 mt-1">Clientes atendidos</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl md:text-3xl font-bold text-brandPurple">100%</p>
+                        <p class="text-xs text-gray-400 mt-1">Garantia de adaptação</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl md:text-3xl font-bold text-brandPurple">+30</p>
+                        <p class="text-xs text-gray-400 mt-1">Marcas exclusivas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: CONTATO -->
+    <section id="contato" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
+        <div class="bg-gray-950 border border-gray-800 rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div class="max-w-xl">
+                <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Contato & Localização</span>
+                <h2 class="text-3xl font-bold tracking-tight text-white mb-3">Visite nossa loja</h2>
+                <p class="text-gray-400 text-sm md:text-base mb-6">Estamos prontos para receber você com estacionamento fácil e atendimento imediato.</p>
+                
+                <div class="space-y-3 text-sm text-gray-300">
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brandPurple shrink-0"></i>
+                        <span>Av. Principal, 1200 - Loja 04, Centro</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-brandPurple shrink-0"></i>
+                        <span>Segunda a Sexta: 09h às 19h | Sábado: 09h às 14h</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="phone" class="w-4 h-4 text-brandPurple shrink-0"></i>
+                        <span>(61) 99999-9999</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
+                <button onclick="openExamModal()" class="inline-flex items-center justify-center space-x-2 bg-brandPurple hover:bg-brandPurpleDark text-white font-medium px-7 py-3.5 rounded-full transition shadow-lg shadow-brandPurple/25 cursor-pointer">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span>Agendar Exame Agora</span>
+                </button>
+                <a href="https://wa.me/5561999999999?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20a%20VisãoPremium." target="_blank" rel="noopener" class="inline-flex items-center justify-center space-x-2 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-200 font-medium px-7 py-3.5 rounded-full transition">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-brandPurple"></i>
+                    <span>Chamar no WhatsApp</span>
                 </a>
-                <button id="btn-replay-confetti" class="px-5 py-3 rounded-2xl font-medium text-sm text-purple-300 bg-purple-500/10 border border-purple-500/30 hover:bg-purple-500/20 transition-all flex items-center justify-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span>Mais confetes!</span>
-                </button>
             </div>
         </div>
+    </section>
 
-    </main>
-
-    <!-- Rodapé discreto -->
-    <footer class="mt-10 text-[11px] text-zinc-600 text-center">
-        Passe VIP intransferível • Válido para uma noite inesquecível
-    </footer>
-
-    <script>
-        // Inicializa os ícones Lucide
-        lucide.createIcons();
-
-        // ==========================================
-        // 1. EFEITO 3D INTERATIVO NO CARTÃO VIP
-        // ==========================================
-        const card = document.getElementById('vip-card');
-
-        function handleCardMove(clientX, clientY) {
-            const rect = card.getBoundingClientRect();
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
-
-            // Calcula porcentagem para o reflexo holográfico
-            const mouseXPercent = (x / rect.width) * 100;
-            const mouseYPercent = (y / rect.height) * 100;
-            card.style.setProperty('--mouse-x', `${mouseXPercent}%`);
-            card.style.setProperty('--mouse-y', `${mouseYPercent}%`);
-
-            // Calcula inclinação 3D suave (máx 10 graus)
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -9;
-            const rotateY = ((x - centerX) / centerX) * 9;
-
-            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        }
-
-        function resetCardTransform() {
-            card.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        }
-
-        // Eventos para Mouse (Desktop)
-        card.addEventListener('mousemove', (e) => {
-            handleCardMove(e.clientX, e.clientY);
-        });
-        card.addEventListener('mouseleave', resetCardTransform);
-
-        // Eventos para Toque (Mobile)
-        card.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) {
-                handleCardMove(e.touches[0].clientX, e.touches[0].clientY);
-            }
-        }, { passive: true });
-        card.addEventListener('touchend', resetCardTransform);
-
-        // ==========================================
-        // 2. PLAYER YOUTUBE: MORADA - É TUDO SOBRE VOCÊ
-        // ==========================================
-        let ytPlayer = null;
-        let isPlayingMusic = false;
-        let hasUserInteracted = false;
-        let currentVideoId = 'ePdRgBWhvog'; // ID oficial: É TUDO SOBRE VOCÊ | MORADA
-        const vibeBtn = document.getElementById('vibe-btn');
-        const vibeText = document.getElementById('vibe-text');
-        const eqBars = document.querySelectorAll('.eq-bar');
-
-        // Pausa animação das barras inicialmente até tocar
-        eqBars.forEach(bar => bar.style.animationPlayState = 'paused');
-
-        function updateMusicUI(playing) {
-            isPlayingMusic = playing;
-            if (playing) {
-                vibeText.textContent = 'Morada ♪';
-                vibeBtn.classList.add('border-purple-500', 'bg-purple-950/40');
-                eqBars.forEach(bar => bar.style.animationPlayState = 'running');
-            } else {
-                vibeText.textContent = 'Pausado';
-                vibeBtn.classList.remove('border-purple-500', 'bg-purple-950/40');
-                eqBars.forEach(bar => bar.style.animationPlayState = 'paused');
-            }
-        }
-
-        // Carrega a API IFrame do YouTube
-        const tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-        window.onYouTubeIframeAPIReady = function() {
-            ytPlayer = new YT.Player('yt-player', {
-                height: '0',
-                width: '0',
-                videoId: currentVideoId,
-                playerVars: {
-                    autoplay: 0,
-                    controls: 0,
-                    loop: 1,
-                    playlist: currentVideoId,
-                    playsinline: 1
-                },
-                events: {
-                    onStateChange: function(event) {
-                        if (event.data === YT.PlayerState.PLAYING) {
-                            updateMusicUI(true);
-                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-                            updateMusicUI(false);
-                        }
-                    }
-                }
-            });
-        };
-
-        function startMusicIfReady() {
-            if (ytPlayer && typeof ytPlayer.playVideo === 'function' && !isPlayingMusic) {
-                ytPlayer.setVolume(80);
-                ytPlayer.playVideo();
-            }
-        }
-
-        // Inicia a música na primeira interação na tela (desbloqueio automático do navegador)
-        function handleFirstInteraction(e) {
-            if (hasUserInteracted) return;
-            // Evita conflito se clicar direto nos inputs de edição ou no próprio botão de vibe
-            if (e.target.closest('#edit-panel') || e.target.closest('#toggle-edit-btn') || e.target.closest('#vibe-btn')) return;
-            
-            hasUserInteracted = true;
-            startMusicIfReady();
-        }
-
-        document.addEventListener('click', handleFirstInteraction);
-        document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
-
-        // Botão de Play/Pause integrado no ingresso
-        vibeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            hasUserInteracted = true;
-            if (!ytPlayer || typeof ytPlayer.playVideo !== 'function') return;
-
-            if (isPlayingMusic) {
-                ytPlayer.pauseVideo();
-            } else {
-                ytPlayer.setVolume(80);
-                ytPlayer.playVideo();
-            }
-        });
-
-        // Permite trocar o vídeo do YouTube no painel de personalização se desejar
-        function extractYouTubeId(url) {
-            const regExp = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
-        }
-
-        document.getElementById('input-music-url').addEventListener('change', (e) => {
-            const newId = extractYouTubeId(e.target.value.trim());
-            if (newId && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-                currentVideoId = newId;
-                ytPlayer.loadVideoById({ videoId: newId });
-            }
-        });
-
-        // ==========================================
-        // 3. BOTÃO "NÃO" FUJÃO COM FRASES DIVERTIDAS
-        // ==========================================
-        const btnNo = document.getElementById('btn-no');
-        const funnyFeedback = document.getElementById('funny-feedback');
-        let escapeCount = 0;
-
-        const funnyPhrases = [
-            "Ops! Esse botão escorregou... ",
-            "Tem certeza? O show vai ser incrível! ",
-            "Erro 404: Opção 'Não' indisponível ",
-            "Tenta o botão roxo ali do lado, é bem mais legal! ",
-            "Quase! Mas meu ingresso VIP já tem seu nome ",
-            "Nem adianta tentar, hoje você vai! "
-        ];
-
-        function moveNoButton(e) {
-            if (e) e.preventDefault();
-
-            // Calcula deslocamento aleatório seguro dentro da tela
-            const maxX = Math.min(130, window.innerWidth * 0.32);
-            const maxY = 90;
-
-            const randomX = (Math.random() * 2 - 1) * maxX;
-            const randomY = (Math.random() * 2 - 1) * maxY;
-
-            btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
-
-            // Atualiza frase divertida
-            funnyFeedback.textContent = funnyPhrases[escapeCount % funnyPhrases.length];
-            funnyFeedback.classList.remove('opacity-0');
-            funnyFeedback.classList.add('opacity-100');
-
-            // Muda levemente o texto do botão após algumas tentativas
-            if (escapeCount === 2) btnNo.textContent = "Sério?";
-            if (escapeCount === 4) btnNo.textContent = "Desiste 😅";
-            if (escapeCount >= 6) btnNo.textContent = "Clica no Sim!";
-
-            escapeCount++;
-        }
-
-        // Foge no hover (desktop) e no toque/clique (mobile e desktop)
-        btnNo.addEventListener('mouseover', moveNoButton);
-        btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
-        btnNo.addEventListener('click', moveNoButton);
-
-        // ==========================================
-        // 4. BOTÃO "SIM" E CELEBRAÇÃO COM CONFETES
-        // ==========================================
-        const btnYes = document.getElementById('btn-yes');
-        const actionArea = document.getElementById('action-area');
-        const successCard = document.getElementById('success-card');
-        const btnReplayConfetti = document.getElementById('btn-replay-confetti');
-        const whatsappLink = document.getElementById('whatsapp-link');
-
-        function launchCelebration() {
-            startMusicIfReady();
-            
-            // Dispara confetes nas cores roxo, rosa e dourado
-            const colors = ['#a855f7', '#ec4899', '#f43f5e', '#fbbf24', '#ffffff'];
-            
-            confetti({
-                particleCount: 80,
-                spread: 70,
-                origin: { y: 0.65 },
-                colors: colors
-            });
-
-            setTimeout(() => {
-                confetti({
-                    particleCount: 50,
-                    angle: 60,
-                    spread: 55,
-                    origin: { x: 0 },
-                    colors: colors
-                });
-                confetti({
-                    particleCount: 50,
-                    angle: 120,
-                    spread: 55,
-                    origin: { x: 1 },
-                    colors: colors
-                });
-            }, 250);
-        }
-
-        function updateWhatsAppUrl() {
-            const artist = document.getElementById('display-artist').textContent.trim();
-            const date = document.getElementById('display-date').textContent.trim();
-            const phone = document.getElementById('input-whatsapp').value.replace(/\D/g, '');
-            
-            const message = encodeURIComponent(`Eu topo ir no show (${artist} - ${date})! Já garanti meu passe VIP! 🎟️✨`);
-            
-            if (phone) {
-                whatsappLink.href = `https://wa.me/${phone}?text=${message}`;
-            } else {
-                whatsappLink.href = `https://wa.me/?text=${message}`;
-            }
-        }
-
-        btnYes.addEventListener('click', () => {
-            updateWhatsAppUrl();
-            actionArea.classList.add('hidden');
-            successCard.classList.remove('hidden');
-            launchCelebration();
-        });
-
-        btnReplayConfetti.addEventListener('click', launchCelebration);
-
-        // ==========================================
-        // 5. PAINEL DE PERSONALIZAÇÃO EM TEMPO REAL
-        // ==========================================
-        const toggleEditBtn = document.getElementById('toggle-edit-btn');
-        const closeEditBtn = document.getElementById('close-edit-btn');
-        const editPanel = document.getElementById('edit-panel');
-
-        toggleEditBtn.addEventListener('click', () => {
-            editPanel.classList.toggle('hidden');
-        });
-
-        closeEditBtn.addEventListener('click', () => {
-            editPanel.classList.add('hidden');
-        });
-
-        // Sincroniza os inputs com o cartão VIP em tempo real
-        const bindings = [
-            { input: 'input-guest', display: 'display-guest', fallback: 'Você ✨' },
-            { input: 'input-artist', display: 'display-artist', fallback: 'Banda Morada • Ao Vivo' },
-            { input: 'input-date', display: 'display-date', fallback: 'Sábado • 21:00' },
-            { input: 'input-location', display: 'display-location', fallback: 'Arena VIP / A combinar' }
-        ];
-
-        bindings.forEach(({ input, display, fallback }) => {
-            const inputEl = document.getElementById(input);
-            const displayEl = document.getElementById(display);
-
-            inputEl.addEventListener('input', (e) => {
-                displayEl.textContent = e.target.value.trim() || fallback;
-                updateWhatsAppUrl();
-            });
-        });
-
-        document.getElementById('input-whatsapp').addEventListener('input', updateWhatsAppUrl);
-    </script>
-</body>
-</html>
+    <!-- FOOTER -->
+    <footer class="bg-black text-gray-400 py-10 px-6 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
+            <a href="#inicio" class="flex items-center space-x-2">
+                <span class="bg-brandPurple text-white p-1.5 rounded-lg flex items-center justify-center font-bold text-base">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                </span>
+                <span class="text-white font-bold tracking-tight">Visão<span class="text-brandPurple">Premium</span></span>
+            </a>
+            <p class="text-xs text-center">&copy; 2026 VisãoPremium. Todos os direitos reservados.</p>
+            <div class="flex items-center space-x-5 text-xs">
+                <a href="#colecoes" class="hover:text-brandPurpleLight transition">Coleções</a>
+                <a href="#produtos" class="hover:text-brandPurpleLight transition">Produtos</a>
+                <a href="#servicos" class="hover:text-brandPurpleLight transition">Serviços</a>
+                <a href="#inicio" class="hover:text-brandPurpleLight transition">Topo ↑</a>
+            </div>
+        </div>
