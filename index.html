@@ -1,455 +1,680 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="VisãoPremium - Óculos de grau e de sol das melhores marcas, com exame de vista profissional e atendimento dedicado.">
-    <title>VisãoPremium - Encontre o par perfeito para você</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brandPurple: '#8b78dc',
-                        brandPurpleDark: '#6f5ec4',
-                        brandPurpleLight: '#a394ec',
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- Google Fonts & Lucide Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        
-        /* Compensa a barra fixa no topo ao navegar pelas âncoras */
-        section[id], header[id] {
-            scroll-margin-top: 80px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missão: PS5 de Aniversário 🎮</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.97); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .animate-modal {
-            animation: fadeIn 0.2s ease-out forwards;
-        }
-    </style>
+    body {
+      background: radial-gradient(circle at top, #0a1f44 0%, #05070e 65%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.loading {
+      overflow: hidden;
+    }
+
+    /* TELA DE ENTRADA (BOOT ANIMATION) */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #0b2452 0%, #03050a 75%);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
+    }
+
+    #intro-splash.hide {
+      opacity: 0;
+      transform: scale(1.12);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-wave {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      animation: wavePulse 1.8s ease-out infinite;
+    }
+
+    @keyframes wavePulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .splash-shapes {
+      display: flex;
+      gap: 14px;
+      font-size: 2.2rem;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .splash-shapes span {
+      animation: shapePop 1.2s ease-in-out infinite;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.8);
+    }
+
+    .splash-shapes span:nth-child(1) { color: #34d399; animation-delay: 0s; }
+    .splash-shapes span:nth-child(2) { color: #f87171; animation-delay: 0.12s; }
+    .splash-shapes span:nth-child(3) { color: #60a5fa; animation-delay: 0.24s; }
+    .splash-shapes span:nth-child(4) { color: #f472b6; animation-delay: 0.36s; }
+
+    @keyframes shapePop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.18); }
+    }
+
+    .splash-text {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      z-index: 1;
+    }
+
+    .progress-track {
+      width: 240px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #0070d1, #38bdf8);
+      border-radius: 999px;
+      transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    /* Símbolos PlayStation flutuando no fundo */
+    .ps-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ps-symbol {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(96, 165, 250, 0.14);
+      font-size: 2rem;
+      font-weight: 800;
+      user-select: none;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-115vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .container {
+      max-width: 920px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    body.ready header.anim-item {
+      animation: fadeSlideDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.ready .letter-box.anim-item {
+      animation: fadeSlideUp 0.8s ease 0.15s forwards;
+    }
+
+    body.ready .section-title.anim-item {
+      animation: fadeSlideUp 0.75s ease 0.3s forwards;
+    }
+
+    body.ready .card.anim-item:nth-child(1) {
+      animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    body.ready .card.anim-item:nth-child(2) {
+      animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    body.ready .card.anim-item:nth-child(3) {
+      animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+    }
+
+    body.ready .decision-box.anim-item {
+      animation: fadeSlideUp 0.8s ease 0.85s forwards;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 112, 209, 0.22);
+      border: 1px solid #0070d1;
+      color: #60a5fa;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.8px;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(0, 112, 209, 0.35); }
+      50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.75); }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #60a5fa, #38bdf8, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 5s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes gradientFlow {
+      to { background-position: 200% center; }
+    }
+
+    .letter-box {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 36px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    #typewriter {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      display: inline;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.15em;
+      background: #38bdf8;
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.75s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #e2e8f0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      margin-bottom: 42px;
+      perspective: 1000px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(56, 189, 248, 0.18), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      left: 140%;
+    }
+
+    .card:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 18px 36px rgba(0, 112, 209, 0.28);
+    }
+
+    .card.destaque {
+      border-color: #3b82f6;
+      overflow: visible;
+    }
+
+    .tag-destaque {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: linear-gradient(90deg, #0070d1, #38bdf8);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 112, 209, 0.5);
+      animation: bounceTag 2.2s infinite;
+    }
+
+    @keyframes bounceTag {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .store-name {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .installments {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(90deg, #0070d1, #0284c7);
+      color: #fff;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 112, 209, 0.45);
+    }
+
+    .decision-box {
+      text-align: center;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px dashed #3b82f6;
+      border-radius: 18px;
+      padding: 32px 20px;
+    }
+
+    .decision-box h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .decision-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 54px;
+    }
+
+    .btn-sim {
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: #052e16;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-sim:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(34, 197, 94, 0.75);
+    }
+
+    .btn-nao {
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    #resposta {
+      margin-top: 20px;
+      font-size: 1.15rem;
+      color: #4ade80;
+      font-weight: 700;
+      display: none;
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
 </head>
-<body class="bg-black text-white antialiased selection:bg-brandPurple selection:text-white">
+<body class="loading">
+  <!-- Tela de entrada estilo boot -->
+  <div id="intro-splash">
+    <div class="splash-wave"></div>
+    <div class="splash-shapes">
+      <span>△</span>
+      <span>○</span>
+      <span>×</span>
+      <span>□</span>
+    </div>
+    <div class="splash-text" id="splashText">Inicializando proposta...</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
 
-    <!-- NAVBAR FIXA E ORGANIZADA -->
-    <nav class="sticky top-0 z-40 bg-black/85 backdrop-blur-md border-b border-gray-900">
-        <div class="max-w-7xl mx-auto w-full px-6 py-4 flex items-center justify-between">
-            <a href="#inicio" class="flex items-center space-x-2.5 group">
-                <span class="bg-brandPurple group-hover:bg-brandPurpleDark transition text-white p-1.5 rounded-lg flex items-center justify-center font-bold text-lg shadow-lg shadow-brandPurple/25">
-                    <i data-lucide="eye" class="w-5 h-5"></i>
-                </span>
-                <span class="text-xl font-bold tracking-tight">Visão<span class="text-brandPurple">Premium</span></span>
-            </a>
-            
-            <!-- Links Desktop -->
-            <div id="desktop-nav" class="hidden lg:flex items-center space-x-7 text-sm font-medium text-gray-400">
-                <a href="#inicio" class="nav-link text-brandPurpleLight transition">Início</a>
-                <a href="#colecoes" class="nav-link hover:text-brandPurpleLight transition">Coleções</a>
-                <a href="#produtos" class="nav-link hover:text-brandPurpleLight transition">Produtos</a>
-                <a href="#servicos" class="nav-link hover:text-brandPurpleLight transition">Serviços</a>
-                <a href="#sobre" class="nav-link hover:text-brandPurpleLight transition">Sobre</a>
-                <a href="#contato" class="nav-link hover:text-brandPurpleLight transition">Contato</a>
-            </div>
+  <!-- Fundo com símbolos PlayStation -->
+  <div class="ps-bg" id="psBg"></div>
 
-            <!-- Botão CTA + Toggle Mobile -->
-            <div class="flex items-center space-x-3">
-                <button onclick="openExamModal()" class="flex items-center space-x-2 bg-gray-900 hover:bg-gray-800 border border-brandPurple/40 hover:border-brandPurple px-4 py-2 rounded-full text-sm font-medium text-brandPurpleLight transition cursor-pointer">
-                    <i data-lucide="calendar" class="w-4 h-4 text-brandPurple"></i>
-                    <span>Agendar Exame</span>
-                </button>
+  <!-- Canvas para explosão de confetes -->
+  <canvas id="confetti-canvas"></canvas>
 
-                <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg bg-gray-900 border border-gray-800 text-gray-300 hover:text-white cursor-pointer">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-gray-950 border-t border-gray-900 px-6 py-4 space-y-2 text-sm font-medium text-gray-300">
-            <a href="#inicio" class="mobile-link block py-2 hover:text-brandPurpleLight">Início</a>
-            <a href="#colecoes" class="mobile-link block py-2 hover:text-brandPurpleLight">Coleções</a>
-            <a href="#produtos" class="mobile-link block py-2 hover:text-brandPurpleLight">Produtos</a>
-            <a href="#servicos" class="mobile-link block py-2 hover:text-brandPurpleLight">Serviços</a>
-            <a href="#sobre" class="mobile-link block py-2 hover:text-brandPurpleLight">Sobre</a>
-            <a href="#contato" class="mobile-link block py-2 hover:text-brandPurpleLight">Contato</a>
-        </div>
-    </nav>
-
-    <!-- SEÇÃO 1: INÍCIO / HERO -->
-    <header id="inicio" class="relative bg-black text-white min-h-[85vh] flex flex-col justify-between overflow-hidden border-b border-gray-900">
-        <!-- Background Overlay Image -->
-        <div class="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-luminosity scale-105" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=1920');"></div>
-        <div class="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
-
-        <!-- Hero Content -->
-        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 py-16 md:py-24 my-auto flex flex-col items-start">
-            <div class="inline-flex items-center space-x-2 bg-gray-900/90 backdrop-blur-sm border border-brandPurple/30 px-3.5 py-1.5 rounded-full text-xs md:text-sm text-brandPurpleLight mb-6">
-                <i data-lucide="sparkles" class="w-4 h-4 text-brandPurple"></i>
-                <span>Sua visão é nossa prioridade</span>
-            </div>
-
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight max-w-3xl leading-[1.1] mb-6 text-white">
-                Encontre o par <span class="text-brandPurple">perfeito</span> para você
-            </h1>
-
-            <p class="text-gray-400 text-base md:text-lg max-w-xl font-light mb-10 leading-relaxed">
-                Óculos de grau e de sol das melhores marcas, com exame de vista profissional e atendimento dedicado. Estilo e saúde visual em um só lugar.
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
-                <a href="#colecoes" class="inline-flex items-center justify-center space-x-2 bg-brandPurple hover:bg-brandPurpleDark text-white font-medium px-7 py-3.5 rounded-full transition shadow-lg shadow-brandPurple/25">
-                    <span>Ver coleção</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </a>
-                <button onclick="openExamModal()" class="inline-flex items-center justify-center space-x-2 bg-transparent hover:bg-gray-900/80 border border-brandPurple/50 hover:border-brandPurple text-brandPurpleLight font-medium px-7 py-3.5 rounded-full transition cursor-pointer">
-                    <span>Agendar exame</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Hero Footer Features -->
-        <div class="relative z-10 border-t border-gray-900 bg-black/80 backdrop-blur-sm py-4">
-            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-400">
-                <div class="flex items-center space-x-3">
-                    <i data-lucide="eye" class="w-5 h-5 text-brandPurple shrink-0"></i>
-                    <span>Exame de vista completo</span>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-brandPurple shrink-0"></i>
-                    <span>Garantia de 1 ano</span>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-brandPurple shrink-0"></i>
-                    <span>Marcas premium</span>
-                </div>
-            </div>
-        </div>
+  <div class="container">
+    <header class="anim-item">
+      <span class="badge">OPERAÇÃO ANIVERSÁRIO 🎂</span>
+      <h1>Proposta Oficial: PlayStation 5</h1>
     </header>
 
-    <!-- SEÇÃO 2: COLEÇÕES -->
-    <section id="colecoes" class="py-20 px-6 max-w-7xl mx-auto bg-black">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Nossas Coleções</span>
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Tudo para sua visão</h2>
-            <p class="text-gray-400 text-sm md:text-base">Da correção visual ao estilo, oferecemos uma linha completa de produtos para cuidar dos seus olhos com qualidade e sofisticação.</p>
+    <div class="letter-box anim-item">
+      <p id="typewriter"></p><span class="cursor"></span>
+    </div>
+
+    <h2 class="section-title anim-item">🛒 Opções na Havan e Americanas</h2>
+
+    <div class="cards">
+      <!-- CARD 1: HAVAN COM 2 JOGOS -->
+      <div class="card destaque tilt-card anim-item">
+        <span class="tag-destaque">Melhor Custo-Benefício</span>
+        <div>
+          <div class="store-name">Havan</div>
+          <div class="product-title">PS5 Slim Digital 825GB + Astro Bot e Gran Turismo 7</div>
+          <div class="price">R$ 4.799,90</div>
+          <div class="installments">ou 10x de R$ 479,99 sem juros</div>
         </div>
+        <a href="https://www.havan.com.br/console-playstation-5-slim-sony-bundle-digital-diversos/p" target="_blank" class="btn">Ver Oferta na Havan</a>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Card 1 -->
-            <div onclick="filterAndScroll('grau')" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
-                    <i data-lucide="glasses" class="w-5 h-5"></i>
-                </div>
-                <div class="relative z-10 text-white">
-                    <h3 class="font-semibold text-lg mb-1">Óculos de Grau</h3>
-                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
-                        <span>Correção e conforto visual</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div onclick="filterAndScroll('sol')" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
-                    <i data-lucide="sun" class="w-5 h-5"></i>
-                </div>
-                <div class="relative z-10 text-white">
-                    <h3 class="font-semibold text-lg mb-1">Óculos de Sol</h3>
-                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
-                        <span>Proteção UV e estilo</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
-                    </p>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <a href="#servicos" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
-                    <i data-lucide="eye" class="w-5 h-5"></i>
-                </div>
-                <div class="relative z-10 text-white">
-                    <h3 class="font-semibold text-lg mb-1">Exames Visuais</h3>
-                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
-                        <span>Tecnologia avançada</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
-                    </p>
-                </div>
-            </a>
-
-            <!-- Card 4 -->
-            <a href="#servicos" class="group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 cursor-pointer border border-gray-800 hover:border-brandPurple/50 transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-brandPurple/20 border border-brandPurple/40 backdrop-blur-md p-2.5 rounded-xl text-brandPurpleLight group-hover:bg-brandPurple group-hover:text-white transition">
-                    <i data-lucide="wrench" class="w-5 h-5"></i>
-                </div>
-                <div class="relative z-10 text-white">
-                    <h3 class="font-semibold text-lg mb-1">Acessórios & Manutenção</h3>
-                    <p class="text-xs text-brandPurpleLight flex items-center gap-1">
-                        <span>Cuidados especializados</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition"></i>
-                    </p>
-                </div>
-            </a>
+      <!-- CARD 2: AMERICANAS SEM JOGOS -->
+      <div class="card tilt-card anim-item">
+        <div>
+          <div class="store-name">Americanas</div>
+          <div class="product-title">PS5 Slim Edição Digital 825GB (1 Controle)</div>
+          <div class="price">R$ 4.599,00</div>
+          <div class="installments">ou 8x de R$ 574,87 sem juros</div>
         </div>
-    </section>
+        <a href="https://www.americanas.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony-8299917/p" target="_blank" class="btn">Ver na Americanas</a>
+      </div>
 
-    <!-- SEÇÃO 3: PRODUTOS -->
-    <section id="produtos" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Nossos Produtos</span>
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Destaques da loja</h2>
-            <p class="text-gray-400 text-sm md:text-base">Uma seleção dos modelos mais procurados, com qualidade garantida e atendimento especializado.</p>
-            
-            <!-- Filtros Pill -->
-            <div id="filter-buttons" class="flex flex-wrap items-center justify-center gap-2 mt-8">
-                <button data-filter="todos" class="filter-btn px-5 py-2 rounded-full bg-brandPurple text-white text-sm font-medium shadow-sm transition cursor-pointer">Todos</button>
-                <button data-filter="grau" class="filter-btn px-5 py-2 rounded-full bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800 text-sm font-medium transition cursor-pointer">Óculos de Grau</button>
-                <button data-filter="sol" class="filter-btn px-5 py-2 rounded-full bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800 text-sm font-medium transition cursor-pointer">Óculos de Sol</button>
-            </div>
+      <!-- CARD 3: AMERICANAS COM 2 JOGOS -->
+      <div class="card tilt-card anim-item">
+        <div>
+          <div class="store-name">Americanas</div>
+          <div class="product-title">PS5 Slim Digital 825GB + 2 Jogos</div>
+          <div class="price">R$ 4.899,00</div>
+          <div class="installments">ou 8x de R$ 612,37 sem juros</div>
         </div>
+        <a href="https://www.americanas.com.br/consoles-e-games/consoles-playstation/playstation-5" target="_blank" class="btn">Ver na Americanas</a>
+      </div>
+    </div>
 
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Produto 1 -->
-            <div data-category="grau" onclick="openProductModal('Armação Clássica Red', 'R$ 499,00', 'Óculos de Grau', 'Acetato italiano leve e resistente com dobradiças flexíveis. Ideal para lentes multifocais ou visão simples.', 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
-                    <span>Destaque</span>
-                </div>
-                <div class="relative z-10 text-white flex items-end justify-between">
-                    <div>
-                        <h3 class="font-semibold text-lg mb-1">Armação Clássica Red</h3>
-                        <p class="text-xs text-brandPurpleLight font-medium">R$ 499,00</p>
-                    </div>
-                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
-                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
-                    </span>
-                </div>
-            </div>
+    <div class="decision-box anim-item">
+      <h2>E aí, fechou o presente de aniversário?</h2>
+      <div class="decision-buttons">
+        <button class="btn-sim" onclick="aceitar()">Sim, pode deixar comigo! 🎉</button>
+        <button class="btn-nao" id="btnNao" onmouseover="fugir()" ontouchstart="fugir()">Vou pensar...</button>
+      </div>
+      <div id="resposta">AEEE! 🚀 Já posso ir escolhendo o primeiro jogo? 😎🎮</div>
+    </div>
+  </div>
 
-            <!-- Produto 2 -->
-            <div data-category="grau" onclick="openProductModal('Armação Moderna Blue', 'R$ 549,00', 'Óculos de Grau', 'Design ergonômico em titânio ultra-leve com acabamento fosco. Acompanha tratamento antirreflexo básico.', 'https://images.unsplash.com/photo-1570222094114-d074f7e1e6e0?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1570222094114-d074f7e1e6e0?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
-                    <span>Destaque</span>
-                </div>
-                <div class="relative z-10 text-white flex items-end justify-between">
-                    <div>
-                        <h3 class="font-semibold text-lg mb-1">Armação Moderna Blue</h3>
-                        <p class="text-xs text-brandPurpleLight font-medium">R$ 549,00</p>
-                    </div>
-                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
-                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
-                    </span>
-                </div>
-            </div>
+  <script>
+    // 0. Animação de entrada (splash + barra + reveal)
+    window.addEventListener('load', () => {
+      const fill = document.getElementById('progressFill');
+      const splash = document.getElementById('intro-splash');
+      const splashText = document.getElementById('splashText');
 
-            <!-- Produto 3 -->
-            <div data-category="sol" onclick="openProductModal('Solar Vintage White', 'R$ 629,00', 'Óculos de Sol', 'Lentes polarizadas com proteção 100% UVA/UVB (UV400) e armação retrô de alta durabilidade.', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
-                    <span>Destaque</span>
-                </div>
-                <div class="relative z-10 text-white flex items-end justify-between">
-                    <div>
-                        <h3 class="font-semibold text-lg mb-1">Solar Vintage White</h3>
-                        <p class="text-xs text-brandPurpleLight font-medium">R$ 629,00</p>
-                    </div>
-                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
-                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
-                    </span>
-                </div>
-            </div>
+      requestAnimationFrame(() => {
+        fill.style.width = '100%';
+      });
 
-            <!-- Produto 4 -->
-            <div data-category="sol" onclick="openProductModal('Solar Fashion Style', 'R$ 689,00', 'Óculos de Sol', 'Acabamento premium com lentes degradê antirrisco e proteção solar completa. Compatível com lentes de grau.', 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600')" class="product-card group relative rounded-2xl overflow-hidden shadow-md bg-gray-900 h-80 flex flex-col justify-end p-6 border border-gray-800 hover:border-brandPurple/50 cursor-pointer transition duration-300">
-                <div class="absolute inset-0 bg-cover bg-center transition duration-500 group-hover:scale-105 opacity-60" style="background-image: url('https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&q=80&w=600');"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-                <div class="absolute top-4 left-4 bg-black/60 border border-brandPurple/30 backdrop-blur-md px-3 py-1 rounded-full text-white text-xs flex items-center space-x-1">
-                    <i data-lucide="heart" class="w-3.5 h-3.5 text-brandPurple"></i>
-                    <span>Destaque</span>
-                </div>
-                <div class="relative z-10 text-white flex items-end justify-between">
-                    <div>
-                        <h3 class="font-semibold text-lg mb-1">Solar Fashion Style</h3>
-                        <p class="text-xs text-brandPurpleLight font-medium">R$ 689,00</p>
-                    </div>
-                    <span class="bg-white/10 group-hover:bg-brandPurple p-2 rounded-full transition">
-                        <i data-lucide="plus" class="w-4 h-4 text-white"></i>
-                    </span>
-                </div>
-            </div>
-        </div>
-    </section>
+      setTimeout(() => { splashText.textContent = 'Verificando ofertas...'; }, 650);
 
-    <!-- SEÇÃO 4: SERVIÇOS -->
-    <section id="servicos" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Nossos Serviços</span>
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">Cuidado completo para seus olhos</h2>
-            <p class="text-gray-400 text-sm md:text-base">Equipamentos modernos e profissionais qualificados para garantir precisão na sua receita e conforto no dia a dia.</p>
-        </div>
+      setTimeout(() => {
+        splash.classList.add('hide');
+        document.body.classList.remove('loading');
+        document.body.classList.add('ready');
+        setTimeout(typeWriter, 450);
+      }, 1550);
+    });
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-gray-950 border border-gray-800 hover:border-brandPurple/40 rounded-2xl p-7 transition flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-brandPurple/15 border border-brandPurple/30 text-brandPurple flex items-center justify-center mb-5">
-                        <i data-lucide="scan-eye" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-white mb-2">Exame de Vista Completo</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Avaliação computadorizada de acuidade visual com optometristas experientes para diagnóstico preciso.</p>
-                </div>
-                <button onclick="openExamModal('Exame de Vista')" class="inline-flex items-center space-x-1.5 text-sm font-medium text-brandPurpleLight hover:text-brandPurple transition cursor-pointer">
-                    <span>Agendar horário</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-            </div>
+    // 1. Símbolos flutuantes do PlayStation no fundo
+    const psBg = document.getElementById('psBg');
+    const symbols = ['△', '○', '×', '□'];
+    for (let s = 0; s < 22; s++) {
+      const el = document.createElement('span');
+      el.className = 'ps-symbol';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 1.6 + 1) + 'rem';
+      el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      el.style.animationDelay = (Math.random() * 12) + 's';
+      psBg.appendChild(el);
+    }
 
-            <div class="bg-gray-950 border border-gray-800 hover:border-brandPurple/40 rounded-2xl p-7 transition flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-brandPurple/15 border border-brandPurple/30 text-brandPurple flex items-center justify-center mb-5">
-                        <i data-lucide="user-check" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-white mb-2">Consultoria de Visagismo</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Ajudamos você a escolher a armação ideal de acordo com o formato do seu rosto, grau e rotina.</p>
-                </div>
-                <button onclick="openExamModal('Consultoria de Armação')" class="inline-flex items-center space-x-1.5 text-sm font-medium text-brandPurpleLight hover:text-brandPurple transition cursor-pointer">
-                    <span>Solicitar consultoria</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-            </div>
+    // 2. Efeito máquina de escrever
+    const mensagem = "Oi, pai! Como meu aniversário tá chegando, fiz uma pesquisa bem organizada (já no nível de quem estuda TI ) pra facilitar sua vida. Prometo que vou continuar focado na faculdade, no trabalho e nas minhas coisas. Separei aqui embaixo os links e preços atualizados []";
+    let idx = 0;
+    function typeWriter() {
+      if (idx < mensagem.length) {
+        document.getElementById("typewriter").textContent += mensagem.charAt(idx);
+        idx++;
+        setTimeout(typeWriter, 26);
+      }
+    }
 
-            <div class="bg-gray-950 border border-gray-800 hover:border-brandPurple/40 rounded-2xl p-7 transition flex flex-col justify-between">
-                <div>
-                    <div class="w-12 h-12 rounded-xl bg-brandPurple/15 border border-brandPurple/30 text-brandPurple flex items-center justify-center mb-5">
-                        <i data-lucide="settings-2" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold text-white mb-2">Ajustes e Manutenção</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Limpeza ultrassônica, troca de plaquetas, alinhamento de hastes e pequenos reparos gratuitos para clientes.</p>
-                </div>
-                <button onclick="openExamModal('Manutenção / Ajuste')" class="inline-flex items-center space-x-1.5 text-sm font-medium text-brandPurpleLight hover:text-brandPurple transition cursor-pointer">
-                    <span>Agendar revisão</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </div>
-    </section>
+    // 3. Efeito 3D Tilt nos cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+      });
+    });
 
-    <!-- SEÇÃO 5: SOBRE -->
-    <section id="sobre" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="relative rounded-2xl overflow-hidden border border-gray-800 h-80 md:h-96">
-                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=900" alt="Interior da ótica VisãoPremium" class="w-full h-full object-cover opacity-75">
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
-                <div class="absolute bottom-5 left-5 bg-black/80 backdrop-blur-md border border-brandPurple/30 px-4 py-2.5 rounded-xl">
-                    <p class="text-xs text-brandPurpleLight font-semibold">Excelência Óptica</p>
-                    <p class="text-sm text-white font-medium">Lentes digitais de alta definição</p>
-                </div>
-            </div>
+    // 4. Botão "Vou pensar..." que foge e troca de texto
+    const frasesFuga = [
+      'Tem certeza? 🤔',
+      'Clica no verde!',
+      'Hoje não 😅',
+      'Erro 404: Não',
+      'Vai lá, pai! 🙏'
+    ];
+    let fIndex = 0;
+    function fugir() {
+      const btn = document.getElementById('btnNao');
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 90 - 45;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      btn.textContent = frasesFuga[fIndex % frasesFuga.length];
+      fIndex++;
+    }
 
-            <div>
-                <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Sobre a VisãoPremium</span>
-                <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-5">Tradição, tecnologia e estilo em cada detalhe</h2>
-                <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
-                    A <strong class="text-white">VisãoPremium</strong> nasceu com o propósito de unir saúde ocular de alta precisão e curadoria exclusiva de armações. Trabalhamos com laboratórios digitais de ponta para entregar lentes mais finas, leves e confortáveis.
-                </p>
+    // 5. Explosão de confetes ao aceitar
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confetti = [];
 
-                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-900">
-                    <div>
-                        <p class="text-2xl md:text-3xl font-bold text-brandPurple">+5.000</p>
-                        <p class="text-xs text-gray-400 mt-1">Clientes atendidos</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl md:text-3xl font-bold text-brandPurple">100%</p>
-                        <p class="text-xs text-gray-400 mt-1">Garantia de adaptação</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl md:text-3xl font-bold text-brandPurple">+30</p>
-                        <p class="text-xs text-gray-400 mt-1">Marcas exclusivas</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-    <!-- SEÇÃO 6: CONTATO -->
-    <section id="contato" class="py-20 px-6 max-w-7xl mx-auto bg-black border-t border-gray-900">
-        <div class="bg-gray-950 border border-gray-800 rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div class="max-w-xl">
-                <span class="text-xs font-semibold tracking-widest text-brandPurple uppercase mb-2 block">Contato & Localização</span>
-                <h2 class="text-3xl font-bold tracking-tight text-white mb-3">Visite nossa loja</h2>
-                <p class="text-gray-400 text-sm md:text-base mb-6">Estamos prontos para receber você com estacionamento fácil e atendimento imediato.</p>
-                
-                <div class="space-y-3 text-sm text-gray-300">
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="map-pin" class="w-4 h-4 text-brandPurple shrink-0"></i>
-                        <span>Av. Principal, 1200 - Loja 04, Centro</span>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="clock" class="w-4 h-4 text-brandPurple shrink-0"></i>
-                        <span>Segunda a Sexta: 09h às 19h | Sábado: 09h às 14h</span>
-                    </div>
-                    <div class="flex items-center space-x-3">
-                        <i data-lucide="phone" class="w-4 h-4 text-brandPurple shrink-0"></i>
-                        <span>(61) 99999-9999</span>
-                    </div>
-                </div>
-            </div>
+    function launchConfetti() {
+      const colors = ['#38bdf8', '#0070d1', '#22c55e', '#facc15', '#ffffff'];
+      for (let i = 0; i < 160; i++) {
+        confetti.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.72,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.9) * 18,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+      animateConfetti();
+    }
 
-            <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
-                <button onclick="openExamModal()" class="inline-flex items-center justify-center space-x-2 bg-brandPurple hover:bg-brandPurpleDark text-white font-medium px-7 py-3.5 rounded-full transition shadow-lg shadow-brandPurple/25 cursor-pointer">
-                    <i data-lucide="calendar" class="w-4 h-4"></i>
-                    <span>Agendar Exame Agora</span>
-                </button>
-                <a href="https://wa.me/5561999999999?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20a%20VisãoPremium." target="_blank" rel="noopener" class="inline-flex items-center justify-center space-x-2 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-200 font-medium px-7 py-3.5 rounded-full transition">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-brandPurple"></i>
-                    <span>Chamar no WhatsApp</span>
-                </a>
-            </div>
-        </div>
-    </section>
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti = confetti.filter(p => p.alpha > 0.02);
+      confetti.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35;
+        p.rotation += p.vRot;
+        p.alpha -= 0.008;
 
-    <!-- FOOTER -->
-    <footer class="bg-black text-gray-400 py-10 px-6 border-t border-gray-900">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
-            <a href="#inicio" class="flex items-center space-x-2">
-                <span class="bg-brandPurple text-white p-1.5 rounded-lg flex items-center justify-center font-bold text-base">
-                    <i data-lucide="eye" class="w-4 h-4"></i>
-                </span>
-                <span class="text-white font-bold tracking-tight">Visão<span class="text-brandPurple">Premium</span></span>
-            </a>
-            <p class="text-xs text-center">&copy; 2026 VisãoPremium. Todos os direitos reservados.</p>
-            <div class="flex items-center space-x-5 text-xs">
-                <a href="#colecoes" class="hover:text-brandPurpleLight transition">Coleções</a>
-                <a href="#produtos" class="hover:text-brandPurpleLight transition">Produtos</a>
-                <a href="#servicos" class="hover:text-brandPurpleLight transition">Serviços</a>
-                <a href="#inicio" class="hover:text-brandPurpleLight transition">Topo ↑</a>
-            </div>
-        </div>
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      if (confetti.length > 0) requestAnimationFrame(animateConfetti);
+    }
+
+    function aceitar() {
+      document.getElementById('resposta').style.display = 'block';
+      document.getElementById('btnNao').style.display = 'none';
+      launchConfetti();
+    }
+  </script>
+</body>
+</html>
